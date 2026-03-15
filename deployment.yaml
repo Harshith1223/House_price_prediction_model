@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: house-price-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: house-price
+  template:
+    metadata:
+      labels:
+        app: house-price
+    spec:
+      containers:
+        - name: house-price-container
+          image: endless01/house_price_model:1.0
+          ports:
+            - containerPort: 8501
